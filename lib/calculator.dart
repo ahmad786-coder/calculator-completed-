@@ -40,7 +40,8 @@ class _CalculatorState extends State<Calculator> {
           _currentInput = _currentInput.substring(0, _currentInput.length - 1);
           _output = _currentInput.isEmpty ? '0' : _currentInput;
           if (_currentInput.isNotEmpty) {
-            _expression = '${_formatResult(_firstOperand)} $_operator $_currentInput';
+            _expression =
+                '${_formatResult(_firstOperand)} $_operator $_currentInput';
           } else {
             _expression = '${_formatResult(_firstOperand)} $_operator';
           }
@@ -54,7 +55,8 @@ class _CalculatorState extends State<Calculator> {
           }
           _output = _currentInput;
           if (_operator.isNotEmpty) {
-            _expression = '${_formatResult(_firstOperand)} $_operator $_currentInput';
+            _expression =
+                '${_formatResult(_firstOperand)} $_operator $_currentInput';
           }
         }
       } else if (value == '%') {
@@ -63,7 +65,8 @@ class _CalculatorState extends State<Calculator> {
           _currentInput = _formatResult(num / 100);
           _output = _currentInput;
           if (_operator.isNotEmpty) {
-            _expression = '${_formatResult(_firstOperand)} $_operator $_currentInput';
+            _expression =
+                '${_formatResult(_firstOperand)} $_operator $_currentInput';
           }
         }
       } else if (value == '+' || value == '-' || value == 'x' || value == '÷') {
@@ -102,7 +105,8 @@ class _CalculatorState extends State<Calculator> {
               break;
           }
           String resultStr = _formatResult(result);
-          _expression = '${_formatResult(_firstOperand)} $_operator ${_formatResult(secondOperand)} = $resultStr';
+          _expression =
+              '${_formatResult(_firstOperand)} $_operator ${_formatResult(secondOperand)} = $resultStr';
           String historyEntry = _expression;
           _history.insert(0, historyEntry);
           if (_history.length > 20) {
@@ -128,7 +132,8 @@ class _CalculatorState extends State<Calculator> {
         }
         _output = _currentInput;
         if (_operator.isNotEmpty) {
-          _expression = '${_formatResult(_firstOperand)} $_operator $_currentInput';
+          _expression =
+              '${_formatResult(_firstOperand)} $_operator $_currentInput';
           _output = _expression;
         }
       }
@@ -184,8 +189,9 @@ class _CalculatorState extends State<Calculator> {
                             padding: const EdgeInsets.symmetric(vertical: 6),
                             child: InkWell(
                               onTap: () {
-                                String resultPart =
-                                    _history[index].split(' = ').last;
+                                String resultPart = _history[index]
+                                    .split(' = ')
+                                    .last;
                                 setState(() {
                                   _currentInput = resultPart;
                                   _output = resultPart;
@@ -195,7 +201,9 @@ class _CalculatorState extends State<Calculator> {
                               },
                               child: Container(
                                 padding: const EdgeInsets.symmetric(
-                                    horizontal: 16, vertical: 12),
+                                  horizontal: 16,
+                                  vertical: 12,
+                                ),
                                 decoration: BoxDecoration(
                                   color: shadowgrey,
                                   borderRadius: BorderRadius.circular(12),
